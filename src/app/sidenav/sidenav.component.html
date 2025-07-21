@@ -1,0 +1,27 @@
+<div [ngClass]="collapsed ? 'sidenav-collapsed':''" class="sidenav">
+  <div class="logo-container">
+    <button (click)="toggleCollapse()" class="logo">A</button>
+    <div *ngIf="collapsed" class="logo-text" @fadeInOut>Angular</div>
+    <button (click)="closeSidenav()" *ngIf="collapsed" class="btn-close">
+      <i class="fa fa-times close-icon" @rotate ></i>
+    </button>
+  </div>
+  <ul class="sidenav-nav">
+    <li *ngFor="let data of navData" class="sidenav-nav-item">
+      <a [routerLinkActiveOptions]="{exact: true}" [routerLink]="[data.routeLink]" class="sidenav-nav-link"
+         routerLinkActive="active">
+        <i [class]="data.icon" class="sidenav-link-icon"></i>
+        <span *ngIf="collapsed" class="sidenav-link-text" @fadeInOut>{{ data.label }}</span>
+      </a>
+    </li>
+
+    <!-- Language Switcher -->
+    <div class="lang-switcher" (click)="toggleLanguage()">
+      <i class="fa fa-language lang-icon"></i>
+      <span *ngIf="collapsed" class="lang-text" @fadeInOut>
+        {{ isArabic ? 'English' : 'العربية' }}
+      </span>
+    </div>
+  </ul>
+
+</div>

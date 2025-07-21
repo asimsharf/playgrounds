@@ -1,27 +1,31 @@
-import {Component, ViewChild} from '@angular/core';
-import {RouterOutlet} from '@angular/router';
-import {AssessmentModalComponent} from './shared/assessment-modal/assessment-modal.component';
-import {CommonModule, NgIf} from '@angular/common';
-import {FormsModule, NgModel} from '@angular/forms';
-
+import {Component} from '@angular/core';
+import {CommonModule} from '@angular/common';
+import {FormsModule} from '@angular/forms';
+import {SidenavComponent} from './sidenav/sidenav.component';
+import {BodyComponent} from './body/body.component';
+interface SideNavToggle{
+  screenWidth: number;
+  collapsed: boolean;
+}
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, AssessmentModalComponent, CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, SidenavComponent, BodyComponent],
   templateUrl: './app.component.html',
-  styleUrl: './app.component.css'
+  styleUrl: './app.component.scss'
 })
 export class AppComponent {
-  title = 'playgrounds';
+  isSideNavCollapsed: boolean = false;
+  screenWidth: number = 0;
+  protected onToggleSideNav(data: SideNavToggle):void {
+    this.screenWidth = data.screenWidth;
+    this.isSideNavCollapsed = data.collapsed;
+    console.log('isSideNavCollapsed', data);
+  }
 
-  @ViewChild('assessmentModal') assessmentModal!: AssessmentModalComponent;
-  hasSupportingDocs: boolean = true;
-  rejected: boolean = false;
+  isArabic = true;
 
-  onSubmit(event: any) {
-    console.log('onSubmit event', event);
-    console.log('Has supporting docs:', this.hasSupportingDocs);
-    console.log('Rejected:', this.rejected);
 
-    this.assessmentModal.close();
+  protected toggleLang() {
+    this.isArabic = !this.isArabic;
   }
 }
