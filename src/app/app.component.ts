@@ -1,4 +1,4 @@
-import {Component} from '@angular/core';
+import {Component, ViewChild} from '@angular/core';
 import {RouterOutlet} from '@angular/router';
 import {AssessmentModalComponent} from './shared/assessment-modal/assessment-modal.component';
 import {CommonModule, NgIf} from '@angular/common';
@@ -12,6 +12,8 @@ import {FormsModule, NgModel} from '@angular/forms';
 })
 export class AppComponent {
   title = 'playgrounds';
+
+  @ViewChild('assessmentModal') assessmentModal!: AssessmentModalComponent;
   hasSupportingDocs: boolean = true;
   rejected: boolean = false;
 
@@ -19,5 +21,7 @@ export class AppComponent {
     console.log('onSubmit event', event);
     console.log('Has supporting docs:', this.hasSupportingDocs);
     console.log('Rejected:', this.rejected);
+
+    this.assessmentModal.close();
   }
 }
