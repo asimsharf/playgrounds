@@ -4,11 +4,21 @@
   color: white;
   height: 64px;
 }
+/* Style for the radio button */
+input[type="radio"].form-check-input {
+  appearance: none; /* Remove default styling */
+  width: 20px; /* Set width */
+  height: 20px; /* Set height */
+  border-radius: 50%; /* Make it circular */
+  border: 2px solid #00004E; /* Dark blue border */
+  background-color: white; /* White background */
+  position: relative; /* Position for pseudo-element */
+}
 
 /* Change color when radio is checked */
 input[type="radio"].form-check-input:checked {
   background-color: #00BF00; /* Green */
-  border-color: #00BF00;
+  border-color: #00004E;
 }
 
 /* Optional: enhance appearance on focus */
