@@ -1,0 +1,17 @@
+.btn-custom-green {
+  background-color: #00BF00 !important;
+  border-color: #00BF00 !important;
+  color: white;
+  height: 64px;
+}
+
+/* Change color when radio is checked */
+input[type="radio"].form-check-input:checked {
+  background-color: #00BF00; /* Green */
+  border-color: #00BF00;
+}
+
+/* Optional: enhance appearance on focus */
+input[type="radio"].form-check-input:focus {
+  box-shadow: 0 0 0 0.25rem rgba(40, 167, 69, 0.25);
+}
